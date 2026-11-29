@@ -357,6 +357,8 @@ def create_app() -> Starlette:
     init_db()
     routes = [
         Route("/", homepage, methods=["GET"]),
+        Route("/api/index", homepage, methods=["GET"]),
+        Route("/api/index.py", homepage, methods=["GET"]),
         Route("/api/health", health, methods=["GET"]),
         Route("/api/dashboard", get_dashboard, methods=["GET"]),
         Route("/api/campaigns", create_campaign, methods=["POST"]),

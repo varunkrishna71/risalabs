@@ -4,8 +4,8 @@ This project is pre-configured for one-step deployment to **Vercel** (Python ASG
 
 ## What Is Included in the Vercel Bundle
 - `api/index.py` — Vercel ASGI entrypoint exporting Starlette `app`
-- `vercel.json` — Routes `/` and `/static/*` and `/api/*` to `api/index.py`, bundling `app/**`, `src/**`, `Attendee Dataset.xlsx`, and `data/processed/attendee/**`
-- `.vercelignore` — Excludes offline notebooks, PDFs, `outputs/`, `tests/`, `Sponsor Dataset (1).xlsx`, and `data/app_db/` so the serverless bundle stays lightweight (< 250 MB)
+- `vercel.json` — Uses explicit `@vercel/python` `builds` + catch-all `routes` (`"src": "/(.*)", "dest": "api/index.py"`) so Starlette receives exact paths (`/`, `/static/*`, `/api/*`) without 404 path-rewriting mismatches
+- `.vercelignore` — Excludes offline notebooks, PDFs, `outputs/`, `documentation/`, `tests/`, `Sponsor Dataset (1).xlsx`, and `data/app_db/` so the serverless bundle stays lightweight (< 250 MB)
 - `requirements.txt` — Lean runtime dependencies (`starlette`, `uvicorn`, `httpx`, `pandas`, `numpy`, `openpyxl`); offline notebook/chart/PDF tools are separated into `requirements-dev.txt`
 
 ## Option A: Deploy via Vercel CLI (Fastest)
