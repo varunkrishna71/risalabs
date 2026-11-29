@@ -1,10 +1,11 @@
 # CampusFest Bengaluru — Growth Center & Strategy (RISA Labs Growth APM Assignment)
 
+> **Candidate:** Varun Krishna Kunjam (Roll No. `23155122`) — Growth APM Candidate  
 > **Selected Track:** Challenge A – Attendee Growth  
 > **Tier 1 City:** Bengaluru (Bangalore Urban), Karnataka  
 > **Submission Deliverables:**  
-> 1. **Three-Slide Strategy PDF:** [`outputs/CampusFest_Growth_Strategy_3Slides.pdf`](outputs/CampusFest_Growth_Strategy_3Slides.pdf) (exactly 3 slides)  
-> 2. **Working Growth Center & Embedded AI Analyst:** Local Starlette + SQLite web application (`http://127.0.0.1:8000`) — *Note: this is a locally runnable interactive web demo with SQLite persistence; no external cloud deployment was performed because no cloud credentials were provided.*  
+> 1. **Final Three-Slide Strategy Deck:** [`outputs/CampusFest_Growth_Strategy_Final.pdf`](outputs/CampusFest_Growth_Strategy_Final.pdf) (exactly 3 slides) & editable [`outputs/CampusFest_Growth_Strategy_Final.pptx`](outputs/CampusFest_Growth_Strategy_Final.pptx)  
+> 2. **Live Working Growth Center & Embedded AI Analyst:** **https://risalabs-rosy.vercel.app/** *(also runnable locally at `http://127.0.0.1:8000`)*  
 > 3. **Comprehensive README:** This document (`README.md`)
 
 ---
