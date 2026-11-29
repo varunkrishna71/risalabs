@@ -1,0 +1,17 @@
+# Exclude heavy offline-only analysis, notebooks, PDFs, and local DB from Vercel deployment
+.git/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/app_db/
+data/processed/sponsor/
+documentation/
+notebooks/
+outputs/
+tests/
+Sponsor Dataset (1).xlsx
+IIT BHU - RISA Labs Growth APM Assignment.pdf
+requirements-dev.txt
+DEPLOYMENT.md

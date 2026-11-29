@@ -1,0 +1,17 @@
+# Phase 9: Final Assignment Audit (Requirement-to-Deliverable Verification)
+
+Re-audited against `IIT BHU - RISA Labs Growth APM Assignment.pdf` (Pages 1–4).
+
+| Requirement | Implementation Performed | Evidence / Output Location | Status |
+|---|---|---|---|
+| **Choose ONE challenge (not two)** | Audited both `Attendee Dataset.xlsx` & `Sponsor Dataset (1).xlsx`; selected Challenge A due to complete spend ledger & verified check-ins vs Sponsor's missing cash receipts & spend. | `documentation/data_quality_and_comparison.md`, `notebooks/02_sponsor_eda_comparison.ipynb` | **Completed** |
+| **Tier 1 Indian city selection & justification** | Selected **Bengaluru (Bangalore Urban)**: #1 district in India by college count (1,148 colleges, AISHE); Karnataka 2.76M+ students, 41.8% GER. | `outputs/CampusFest_Growth_Strategy_3Slides.pdf` (Slide 1), `README.md` | **Completed** |
+| **Quantitative growth model (Base & Stretch)** | Reconciled 2025 baseline (2,050 visitors, ₹2.74L) -> 2026 Base (3,200 visitors, ₹3.55L) & Stretch (3,850 visitors, ₹4.00L), within 4,000 unique / 2,800 daily venue caps. | `src/metrics_engine.py`, `src/validation.py` (5/5 model checks passed), Slide 1 | **Completed** |
+| **5 distinct ranked strategies & RICE prioritization** | Ranked 5 mutually exclusive strategies (RICE 90.0 down to 9.6), explicit Double Down (#1–#2) vs Deprioritize/Cut (#5: -64% spend), budgets, timelines, KPIs, overlap controls. | Slide 2, `src/metrics_engine.py` | **Completed** |
+| **Critical variables, early signals & Scale/Change/Stop thresholds** | Defined leading indicators, critical risks, measurable Scale/Change/Stop thresholds, and corrective actions for all 5 strategies backed by chi-square intent lift ($p=3.58\times10^{-13}$). | Slide 3, `src/analytics.py`, `outputs/charts/03_signal_lift.png` | **Completed** |
+| **Exactly 3-slide PDF with candidate name on Slide 1** | Exported via headless Chrome and verified with PyMuPDF (`Pages: 3`); visually inspected all 3 slide PNGs for legibility & zero clipping. | `outputs/CampusFest_Growth_Strategy_3Slides.pdf` | **Completed** |
+| **Working Analytics Dashboard (Measure & Diagnose)** | Live 2026 funnel, KPIs, target pacing, capacity guardrails, CPA vs show-up scatter, and Read-Only 2025 Historical tab with cutoff date filter. | `app/main.py`, `app/static/index.html`, `app/static/app.js` | **Completed** |
+| **Decision Support & Persistent Campaign/Task Management** | What-if budget reallocation simulator, automated Scale/Change/Stop signals, full Campaign & Task CRUD persisted in SQLite (`growth_center.db`) with audit log. | `app/db.py`, verified by `test_app_e2e.py` restart persistence check | **Completed** |
+| **Embedded AI Growth Analyst (Grounded, Confirmed Execution, Follow-ups, Uncertainty)** | Live SQLite + preserved 2025 Excel grounding, deterministic calculations, multi-turn follow-up tracking, explicit pending-action confirmation gate, honest missing-data refusals, optional Gemini API synthesis. | `app/ai_analyst.py`, verified in live E2E tests (Steps A–G) | **Completed** |
+| **Original selected dataset preserved for testing** | `Attendee Dataset.xlsx` untouched; exposed read-only in Tab 5 and directly queryable by AI Analyst. | `Attendee Dataset.xlsx`, `src/data_loader.py` | **Completed** |
+| **Comprehensive README** | Covers research, city selection, assumptions, formulas, preprocessing, RICE, architecture, setup/run, AI test script, validation, and honest local-demo limitation. | `README.md` | **Completed** |

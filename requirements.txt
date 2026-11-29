@@ -1,0 +1,7 @@
+# Lean runtime dependencies for Vercel Serverless & local Growth Center app
+starlette>=0.40.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+pandas>=2.2.0
+numpy>=1.26.0
+openpyxl>=3.1.2

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFest Bengaluru — Growth Center &amp; AI Analyst</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Light Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-wrap">
+          <div class="brand-badge" aria-hidden="true">CF</div>
+          <div>
+            <h1>CampusFest Bengaluru — Growth Center</h1>
+            <p class="subtitle">Challenge A: Attendee Growth · Tier 1 Hub: Bengaluru (1,148 colleges, AISHE #1)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pill-gold" id="workspace-mode-pill">Live 2026 Plan · Simulated &amp; Editable</span>
+          <span class="pill pill-sand" title="Original 2025 Attendee Dataset.xlsx preserved read-only">2025 Dataset Preserved</span>
+          <button type="button" class="btn btn-outline" id="btn-refresh-all" title="Refresh live metrics from SQLite">↻ Refresh</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-workspace" title="Reset simulated 2026 campaigns &amp; tasks to seed">Reset Demo</button>
+          <button type="button" class="btn btn-primary" id="btn-toggle-ai" aria-expanded="true">AI Analyst</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 12-Column Container -->
+    <div class="page-container">
+      <div class="main-grid" id="main-grid">
+        <!-- Main Workspace (8 cols) -->
+        <main class="workspace">
+          <!-- Navigation Tabs -->
+          <nav class="tabs" role="tablist" aria-label="Growth Center sections">
+            <button type="button" class="tab active" data-tab="overview" role="tab" aria-selected="true">1. Measure &amp; Funnel</button>
+            <button type="button" class="tab" data-tab="diagnose" role="tab" aria-selected="false">2. Diagnose &amp; Decide</button>
+            <button type="button" class="tab" data-tab="campaigns" role="tab" aria-selected="false">3. Manage Campaigns</button>
+            <button type="button" class="tab" data-tab="tasks" role="tab" aria-selected="false">4. Tasks &amp; Execution</button>
+            <button type="button" class="tab" data-tab="historical" role="tab" aria-selected="false">5. 2025 Original Dataset</button>
+          </nav>
+
+          <!-- TAB 1: OVERVIEW & FUNNEL -->
+          <section class="tab-panel active" id="tab-overview" role="tabpanel">
+            <div class="notice-banner">
+              <strong>Data Provenance:</strong> Active workspace tracks <strong>simulated mid-cycle 2026 execution</strong> persisted in SQLite. Any campaign, budget, or task change immediately updates funnel metrics and AI context. Switch to <strong>2025 Original Dataset</strong> for untouched <code>Attendee Dataset.xlsx</code> actuals.
+            </div>
+
+            <div class="kpi-grid" id="live-kpi-cards"></div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Attendee Growth Funnel (Live 2026 Plan)</h3>
+                    <p class="card-sub">External verified visitor progression</p>
+                  </div>
+                  <span class="badge-sand">Hover bars for rates</span>
+                </div>
+                <div id="live-funnel-chart" class="chart-box"></div>
+                <div id="funnel-formulas-note" class="formula-note"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Targets vs Current vs Projected</h3>
+                    <p class="card-sub">90-day cycle &amp; venue capacity guardrails</p>
+                  </div>
+                  <button type="button" class="btn-xs btn-outline" id="btn-edit-targets">Edit Targets</button>
+                </div>
+                <div id="target-pacing-chart" class="chart-box"></div>
+                <div id="capacity-check-box" class="capacity-box"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Live Campaign Performance &amp; Spend</h3>
+                  <p class="card-sub" id="overview-count-label">Showing 5 of 5 campaigns</p>
+                </div>
+                <div class="toolbar">
+                  <input type="search" id="overview-search" class="toolbar-input" placeholder="Search campaign or owner..." aria-label="Search overview campaigns" />
+                  <select id="overview-signal-filter" class="toolbar-select" aria-label="Filter by decision signal">
+                    <option value="all">All Signals</option>
+                    <option value="Scale">Scale</option>
+                    <option value="Change">Change</option>
+                    <option value="Stop">Stop</option>
+                    <option value="Paused/Stopped">Paused/Stopped</option>
+                  </select>
+                  <button type="button" class="btn-xs btn-outline" id="btn-export-overview">Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="overview-campaign-table"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: DIAGNOSE & DECIDE -->
+          <section class="tab-panel" id="tab-diagnose" role="tabpanel">
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Diagnostic Matrix: CPA vs Show-Up Rate</h3>
+                    <p class="card-sub">Top-left quadrant = optimal cost &amp; attendance</p>
+                  </div>
+                  <span class="badge-sand">Hover dots for detail</span>
+                </div>
+                <div id="diag-scatter-chart" class="chart-box"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>What-If Budget Reallocation Simulator</h3>
+                    <p class="card-sub">Deterministic transfer using live marginal CPA</p>
+                  </div>
+                  <span class="badge-gold">Live Rates</span>
+                </div>
+                <div class="sim-form">
+                  <div class="form-row">
+                    <label>Shift From (Source Campaign)
+                      <select id="sim-from"></select>
+                    </label>
+                    <label>Shift To (Target Campaign)
+                      <select id="sim-to"></select>
+                    </label>
+                  </div>
+                  <div class="form-row-single">
+                    <label>Amount to Reallocate (INR): <strong id="sim-amt-label" class="text-bronze">Rs 25,000</strong>
+                      <input type="range" id="sim-amount" min="5000" max="50000" step="2500" value="25000" />
+                    </label>
+                  </div>
+                  <div id="sim-output" class="sim-result"></div>
+                  <div class="sim-actions">
+                    <button type="button" class="btn btn-primary" id="btn-apply-sim">Apply Reallocation</button>
+                    <button type="button" class="btn btn-outline" id="btn-ask-ai-sim">Propose via AI (Confirm)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Scale / Change / Stop Decision Engine</h3>
+                  <p class="card-sub">RICE = (Reach × Impact × Confidence) / Effort · Evaluated live</p>
+                </div>
+                <span class="badge-sand">Click action to draft task</span>
+              </div>
+              <div id="decision-cards" class="decision-grid"></div>
+            </div>
+          </section>
+
+          <!-- TAB 3: MANAGE CAMPAIGNS -->
+          <section class="tab-panel" id="tab-campaigns" role="tabpanel">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Create New Campaign</h3>
+                  <p class="card-sub">Persists directly to SQLite &amp; recalculates dashboard + AI</p>
+                </div>
+              </div>
+              <form id="create-campaign-form" class="inline-form">
+                <input type="text" id="new-c-name" placeholder="Campaign Name (e.g., Koramangala Hostel Pop-ups)" required />
+                <select id="new-c-channel" aria-label="Channel">
+                  <option value="college_partners">college_partners</option>
+                  <option value="referrals">referrals</option>
+                  <option value="ambassadors">ambassadors</option>
+                  <option value="organic_community">organic_community</option>
+                  <option value="paid_creators">paid_creators</option>
+                  <option value="campus_events">campus_events</option>
+                </select>
+                <input type="text" id="new-c-owner" placeholder="Owner" value="Meera Iyer" required />
+                <input type="number" id="new-c-budget" placeholder="Budget (INR)" value="30000" min="0" required />
+                <input type="number" id="new-c-target-vis" placeholder="Target Visitors" value="250" min="1" required />
+                <button type="submit" class="btn btn-primary" id="btn-create-camp">+ Add Campaign</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Edit Active Campaigns, Budgets &amp; Notes</h3>
+                  <p class="card-sub" id="manage-camp-count">Showing all campaigns</p>
+                </div>
+                <div class="toolbar">
+                  <input type="search" id="manage-camp-search" class="toolbar-input" placeholder="Filter campaigns..." aria-label="Filter managed campaigns" />
+                  <select id="manage-camp-status-filter" class="toolbar-select" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="active">active</option>
+                    <option value="paused">paused</option>
+                    <option value="stopped">stopped</option>
+                    <option value="completed">completed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="manage-campaigns-table"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: TASKS & EXECUTION -->
+          <section class="tab-panel" id="tab-tasks" role="tabpanel">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Add Action Item / Task</h3>
+                  <p class="card-sub">Create manually or via confirmed AI Growth Analyst proposals</p>
+                </div>
+              </div>
+              <form id="create-task-form" class="inline-form">
+                <input type="text" id="new-t-title" placeholder="Task title..." required />
+                <select id="new-t-campaign" aria-label="Linked campaign"></select>
+                <input type="text" id="new-t-owner" placeholder="Owner" value="Meera Iyer" required />
+                <select id="new-t-priority" aria-label="Priority">
+                  <option value="high">high</option>
+                  <option value="medium" selected>medium</option>
+                  <option value="low">low</option>
+                </select>
+                <input type="date" id="new-t-deadline" value="2026-03-30" required />
+                <button type="submit" class="btn btn-primary" id="btn-create-task">+ Create Task</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Execution Tracker</h3>
+                  <p class="card-sub" id="tasks-count-label">Loading tasks...</p>
+                </div>
+                <div class="toolbar">
+                  <input type="search" id="task-search" class="toolbar-input" placeholder="Search title or owner..." aria-label="Search tasks" />
+                  <select id="filter-task-status" class="toolbar-select" aria-label="Filter by task status">
+                    <option value="all">All Statuses</option>
+                    <option value="todo">To Do</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="blocked">Blocked</option>
+                    <option value="done">Done</option>
+                  </select>
+                  <select id="filter-task-priority" class="toolbar-select" aria-label="Filter by task priority">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <button type="button" class="btn-xs btn-outline" id="btn-clear-task-filters">Clear</button>
+                  <button type="button" class="btn-xs btn-outline" id="btn-export-tasks">Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="tasks-table"></table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Persistence Audit Log</h3>
+                  <p class="card-sub">Chronological SQLite mutations</p>
+                </div>
+              </div>
+              <div id="audit-log-list" class="audit-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: 2025 ORIGINAL DATASET -->
+          <section class="tab-panel" id="tab-historical" role="tabpanel">
+            <div class="notice-banner notice-hist">
+              <div>
+                <strong>Preserved Historical Source (<code>Attendee Dataset.xlsx</code>):</strong> Read-only baseline for CampusFest 2025 (15 Jan – 20 Apr 2025). Deduplicated per Field Guide rules (26 retry rows removed; 40 internal, 10 staff, 10 test excluded).
+              </div>
+              <div class="cutoff-wrap">
+                <label>Snapshot Cutoff (IST):
+                  <input type="date" id="hist-cutoff" min="2025-01-20" max="2025-04-20" value="2025-04-20" />
+                </label>
+                <button type="button" class="btn-xs btn-primary" id="btn-apply-cutoff">Apply</button>
+                <button type="button" class="btn-xs btn-outline" id="btn-reset-cutoff">Full Range</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="hist-kpi-cards"></div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>2025 Daily Registrations Trend</h3>
+                    <p class="card-sub">Hover bars for daily registrations &amp; net spend</p>
+                  </div>
+                  <span class="badge-sand">Jan – Apr 2025</span>
+                </div>
+                <div id="hist-trend-chart" class="chart-box"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Intent Signal Lift (Chi-Square, n=2,800)</h3>
+                    <p class="card-sub">Observed 2025 statistical evidence</p>
+                  </div>
+                </div>
+                <div id="hist-signals-box" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>2025 Campaign Reconciliation (External Only)</h3>
+                  <p class="card-sub">+ 125 Unattributed Walk-ins = 2,050 Verified Visitors</p>
+                </div>
+                <button type="button" class="btn-xs btn-outline" id="btn-export-hist">Export 2025 CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table id="hist-campaign-table"></table>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Embedded AI Growth Analyst Card (4 cols) -->
+        <aside class="ai-drawer" id="ai-drawer" aria-label="AI Growth Analyst">
+          <div class="ai-header">
+            <div>
+              <h3>AI Growth Analyst</h3>
+              <span class="ai-status" id="ai-engine-badge">Grounded: Live SQLite + 2025 Excel</span>
+            </div>
+            <div class="ai-header-btns">
+              <button type="button" class="btn-xs btn-outline" id="btn-ai-clear" title="Start fresh conversation">Clear</button>
+              <button type="button" class="btn-xs btn-outline" id="btn-ai-settings" title="Optional Gemini API Key">API Key</button>
+            </div>
+          </div>
+
+          <div class="ai-key-box hidden" id="ai-key-box">
+            <label>Optional Gemini API Key (session only):
+              <input type="password" id="gemini-key-input" placeholder="AIza... (optional)" />
+            </label>
+            <p class="tiny-note">Runs deterministically on SQLite + Excel without a key. Adding a key layers Gemini synthesis over verified numbers.</p>
+          </div>
+
+          <div class="quick-prompts">
+            <button type="button" class="chip" data-prompt="Which campaign is underperforming and what is our biggest bottleneck?">Diagnose bottleneck</button>
+            <button type="button" class="chip" data-prompt="Turn that recommendation into a task">Convert to task</button>
+            <button type="button" class="chip" data-prompt="What if we shift Rs 25,000 from GC-05 to GC-01?">What-if Rs 25k</button>
+            <button type="button" class="chip" data-prompt="Compare C04 and C02 in 2025">Compare 2025 C04 vs C02</button>
+            <button type="button" class="chip" data-prompt="What is the gender and college breakdown of attendees?">Missing data test</button>
+          </div>
+
+          <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+
+          <div id="pending-action-slot"></div>
+
+          <form class="ai-input-form" id="ai-chat-form">
+            <input type="text" id="ai-input" placeholder="Ask about campaigns, bottlenecks, 2025 stats, or tasks..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary" id="btn-ai-send">Send</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Target Edit Modal -->
+  <div class="modal-backdrop hidden" id="target-modal" role="dialog" aria-modal="true" aria-labelledby="target-modal-title">
+    <div class="modal">
+      <h3 id="target-modal-title">Edit Live 2026 Targets &amp; Budget Cap</h3>
+      <form id="target-form">
+        <label>Base Verified Visitor Target
+          <input type="number" id="cfg-base-target" min="100" required />
+        </label>
+        <label>Stretch Verified Visitor Target
+          <input type="number" id="cfg-stretch-target" min="100" required />
+        </label>
+        <label>Approved Marketing Budget Cap (INR)
+          <input type="number" id="cfg-budget" min="10000" required />
+        </label>
+        <label>Actual Walk-in Visitors
+          <input type="number" id="cfg-walkin-actual" min="0" required />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-targets">Save Targets</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Floating Chart Tooltip & Toast Container -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="status"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

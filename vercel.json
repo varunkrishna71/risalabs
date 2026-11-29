@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "includeFiles": "{app/**,src/**,Attendee Dataset.xlsx,data/processed/attendee/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/static/(.*)", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
+}
